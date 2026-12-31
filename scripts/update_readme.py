@@ -1,29 +1,26 @@
-"""algorithm 레포가 만든 problems.json을 읽어서 프로필 README의 표시 구역을 갱신한다.
-문제 분석은 algorithm 레포의 scripts/build_index.py가 맡고, 여기서는 표만 만든다.
+"""algorithm 레포가 만든 problems.json을 읽어서 프로필 README의 알고리즘 구역을 갱신한다.
+문제 분석은 algorithm 레포의 scripts/build_index.py가 맡고, 여기서는 한 줄 요약만 만든다.
 
-제목 옆 시간은 '표 내용이 실제로 바뀐 시각'이다. 새 문제가 없으면 시간도 그대로 둔다.
+대문은 포트폴리오용이라 문제 목록 대신 "총 몇 문제, 사이트별 개수, 전체 목록 링크"만 보여 준다.
+요약 내용이 바뀌지 않으면 README를 건드리지 않는다.
 
 사용법: python scripts/update_readme.py <problems.json 경로> <README 경로>
 """
 import json
 import re
 import sys
-from datetime import datetime
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
-RECENT_COUNT = 5  # 최근 몇 문제를 보여줄지
 START = "<!-- SOLVED:START -->"
 END = "<!-- SOLVED:END -->"
-TITLE = "### 🧩 최근 푼 문제"
-# 제목 줄 예: "### 🧩 최근 푼 문제 (2026.10.02 14:55)"
-TITLE_RE = re.compile(re.escape(TITLE) + r" \((.+?)\)\n")
+TITLE = "### 🧩 Algorithm"
+LIST_URL = "https://github.com/Hiri-kor/algorithm"
 
 
-def build_body(problems):
-    """제목 아래 들어갈 요약과 표. problems는 최신순으로 정렬되어 있다."""
+def build_section(problems):
+    """제목과 한 줄 요약."""
     if not problems:
-        return "아직 기록된 문제가 없습니다."
+        return f"{TITLE}\n아직 기록된 문제가 없습니다."
 
     # 사이트별 개수: {"SWEA": 3, "프로그래머스": 1}
     counts = {}
@@ -31,19 +28,11 @@ def build_body(problems):
         counts[p["site"]] = counts.get(p["site"], 0) + 1
     by_site = " · ".join(f"{site} {counts[site]}" for site in sorted(counts))
 
-    recent = sorted(problems, key=lambda p: p["date"], reverse=True)[:RECENT_COUNT]
-
-    lines = [
-        f"**총 {len(problems)}문제** ({by_site}) · [전체 목록](https://github.com/Hiri-kor/algorithm)",
-        "",
-        "| 날짜 | 사이트 | 난이도 | 문제 |",
-        "| --- | --- | --- | --- |",
-    ]
-    for p in recent:
-        lines.append(
-            f"| {p['date'][:10]} | {p['site']} | {p['level']} | [{p['number']}. {p['title']}]({p['url']}) |"
-        )
-    return "\n".join(lines)
+    return (
+        f"{TITLE}\n"
+        f"백준 · SWEA · 프로그래머스 풀이를 Python으로 기록하고 있습니다. "
+        f"**총 {len(problems)}문제** ({by_site}) · [전체 목록]({LIST_URL})"
+    )
 
 
 def get_section(readme_text):
@@ -68,19 +57,14 @@ def main():
 
     problems = json.loads(json_path.read_text(encoding="utf-8"))
     old = readme_path.read_text(encoding="utf-8")
-    body = build_body(problems)
+    section = build_section(problems)
 
-    # 기존 구역에서 제목 줄을 떼어내고 나머지가 같으면 바뀐 게 없는 것
-    old_section = get_section(old)
-    m = TITLE_RE.match(old_section)
-    if m and old_section[m.end():] == body:
+    if get_section(old) == section:
         print("변경 없음")
         return
 
-    now = datetime.now(ZoneInfo("Asia/Seoul")).strftime("%Y.%m.%d %H:%M")
-    new = replace_section(old, f"{TITLE} ({now})\n{body}")
-    readme_path.write_text(new, encoding="utf-8")
-    print(f"README 갱신: 총 {len(problems)}문제 ({now})")
+    readme_path.write_text(replace_section(old, section), encoding="utf-8")
+    print(f"README 갱신: 총 {len(problems)}문제")
 
 
 if __name__ == "__main__":
