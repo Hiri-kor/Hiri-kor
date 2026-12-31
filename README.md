@@ -10,6 +10,10 @@
 
 ### 📌 Projects
 
+**[기사 학습노트](https://github.com/Hiri-kor/ipe-study-2027)** · 개인 · 2026.12 · [사이트](https://gisa-note.web.app)  
+정보처리기사·빅데이터분석기사 개념 노트와 문제 약 2,900개, 모의고사·오답노트를 갖춘 학습 웹앱  
+`JavaScript` `Firebase` `PWA` `GitHub Actions`
+
 **[원작과 각색](https://github.com/Hiri-kor/novel-adaptation-rag)** · 개인 · 2026.10  
 영화화된 소설 675편에 대해 위키백과 근거로 답하고 출처를 보여 주는 RAG 지식 서비스  
 `Python` `LangGraph` `FastAPI`
@@ -17,10 +21,6 @@
 **[TFT 세션 플래너](https://github.com/Hiri-kor/game-session-planner-agent)** · 개인 · 2026.11  
 내 전적을 분석해 랭크 세션 계획과 목표 티어까지 판당 필요 LP를 제시하는 Agent  
 `Python` `LangGraph` `FastAPI` `Riot/YouTube API`
-
-**[기사 학습노트](https://github.com/Hiri-kor/ipe-study-2027)** · 개인 · 2026.12 · [사이트](https://gisa-note.web.app)  
-정보처리기사·빅데이터분석기사 개념 노트와 문제 약 2,900개, 모의고사·오답노트를 갖춘 학습 웹앱  
-`JavaScript` `Firebase` `PWA` `GitHub Actions`
 
 **[AI 도서 추천](https://github.com/Hiri-kor/book-recommend-django-fastapi)** · 개인 · 2026.11  
 텍스트·이미지·음성으로 도서를 추천하는 서비스, FastAPI 프록시로 키 은닉과 Guardrail 처리  
