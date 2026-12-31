@@ -11,7 +11,7 @@
 ### 📌 Projects
 
 **[기사 학습노트](https://github.com/Hiri-kor/ipe-study-2027)** · 개인 · 2026.12 · [사이트](https://gisa-note.web.app)  
-정보처리기사·빅데이터분석기사 개념 노트와 문제 약 2,900개, 모의고사·오답노트를 갖춘 학습 웹앱  
+정보처리기사·빅데이터분석기사 개념 노트, 필기·실기 문제와 모의고사, 오답노트를 갖춘 학습 웹앱  
 `JavaScript` `Firebase` `PWA` `GitHub Actions`
 
 **[원작과 각색](https://github.com/Hiri-kor/novel-adaptation-rag)** · 개인 · 2026.10  
